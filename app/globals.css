@@ -1,0 +1,764 @@
+@import 'tailwindcss';
+
+/* ==================================================================
+   §3 DIZAJNOVÝ SYSTÉM — tokeny
+   Deväť farieb. Jedno písmo. Žiadne gradienty, žiadne tiene.
+   ================================================================== */
+
+@theme {
+  /* --- §3.1 Farby ------------------------------------------------ */
+  --color-ink: #191713;
+  --color-ink-soft: #3a362f;
+  --color-stone: #666158;
+  --color-paper: #e6e3dc;
+  --color-bone: #f1efe9;
+  --color-evergreen: #2c3b31;
+  --color-evergreen-hi: #3a4e40;
+  --color-rule: rgba(25, 23, 19, 0.14);
+  --color-rule-dark: rgba(230, 227, 220, 0.16);
+
+  /* Kanonické názvy podľa §3.1 zadania. */
+  --ink: var(--color-ink);
+  --ink-soft: var(--color-ink-soft);
+  --stone: var(--color-stone);
+  --paper: var(--color-paper);
+  --bone: var(--color-bone);
+  --evergreen: var(--color-evergreen);
+  --evergreen-hi: var(--color-evergreen-hi);
+  --rule: var(--color-rule);
+  --rule-dark: var(--color-rule-dark);
+
+  /* --- §3.2 Písmo ------------------------------------------------ */
+  --font-serif: var(--font-source-serif), 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+
+  /* --- §3.4 Tvar ------------------------------------------------- */
+  --radius-press: 4px;
+
+  /* --- §3.7 Pohyb (pripravené, nie implementované) ---------------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur: 280ms;
+  --dur-slow: 520ms;
+
+  /* --- §3.3 Miery ------------------------------------------------ */
+  --container-page: 1240px;
+  --container-text: 720px;
+}
+
+/* Vrstvy sú dôležité: Tailwind dáva utility do @layer utilities.
+   Vlastné triedy musia byť v @layer base/components, inak by ako
+   nevrstvené pravidlá prebíjali každú utilitu (napr. .rule nad my-12). */
+
+@layer base {
+  /* ==================================================================
+     Základ
+     ================================================================== */
+
+  :root {
+    --focus: var(--evergreen);
+    --rule-current: var(--rule);
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--evergreen);
+    color: var(--bone);
+  }
+
+  /* §8 Viditeľný focus na všetkom, čím sa dá ovládať. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  /* §3.7 Rešpektuj systémové nastavenie pohybu. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ==================================================================
+     §3.2 Typografická stupnica — presné hodnoty zadania.
+     px prepočítané na rem (16px základ) kvôli prístupnosti.
+     ================================================================== */
+
+  .type-display,
+  .type-h1,
+  .type-h2,
+  .type-h3 {
+    font-weight: 400;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .type-display {
+    font-size: 2.5rem; /* 40 */
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    font-variation-settings: 'opsz' 60;
+    max-width: 16ch;
+  }
+  .type-h1 {
+    font-size: 2.125rem; /* 34 */
+    line-height: 1.12;
+  }
+  .type-h2 {
+    font-size: 1.6875rem; /* 27 */
+    line-height: 1.18;
+  }
+  .type-h3 {
+    font-size: 1.3125rem; /* 21 */
+    line-height: 1.3;
+  }
+  .type-lead {
+    font-size: 1.1875rem; /* 19 */
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  .type-body {
+    font-size: 1.0625rem; /* 17 */
+    line-height: 1.65;
+    max-width: 68ch;
+    text-wrap: pretty;
+  }
+  .type-small {
+    font-size: 0.875rem; /* 14 */
+    line-height: 1.5;
+    color: var(--stone);
+  }
+  .type-micro {
+    font-size: 0.8125rem; /* 13 */
+    line-height: 1.4;
+  }
+
+  @media (width >= 1024px) {
+    .type-display {
+      font-size: 4.75rem; /* 76 */
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    .type-h1 {
+      font-size: 3.5rem; /* 56 */
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    .type-h2 {
+      font-size: 2.5rem; /* 40 */
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    .type-h3 {
+      font-size: 1.625rem; /* 26 */
+      line-height: 1.25;
+    }
+    .type-lead {
+      font-size: 1.3125rem; /* 21 */
+    }
+    .type-body {
+      font-size: 1.125rem; /* 18 */
+    }
+    .type-small {
+      font-size: 0.9375rem; /* 15 */
+      line-height: 1.55;
+    }
+  }
+
+  /* ==================================================================
+     §3.3 Priestor a mriežka
+     ================================================================== */
+
+  .container-page {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: 1.5rem; /* 24 */
+  }
+  @media (width >= 1024px) {
+    .container-page {
+      padding-inline: 3rem; /* 48 */
+    }
+  }
+
+  /* Editorial stĺpec. Text nikdy nejde cez celú šírku. */
+  .column-text {
+    max-width: var(--container-text);
+  }
+
+  /* Hlavný rytmus sekcií: 88 / 160. Vedľajší: 64 / 112. */
+  .band {
+    padding-block: 5.5rem; /* 88 */
+  }
+  .band-minor {
+    padding-block: 4rem; /* 64 */
+  }
+  @media (width >= 1024px) {
+    .band {
+      padding-block: 10rem; /* 160 */
+    }
+    .band-minor {
+      padding-block: 7rem; /* 112 */
+    }
+  }
+
+  /* ==================================================================
+     §3.4 Tvar — jediná štruktúrna dekorácia je vlasová linka
+     ================================================================== */
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--rule-current);
+    margin: 0;
+  }
+
+  /* Tmavý pás. Prevracia farby textu, liniek a focus prstenca. */
+  .on-dark {
+    background-color: var(--evergreen);
+    color: var(--bone);
+    --focus: var(--bone);
+    --rule-current: var(--rule-dark);
+  }
+  .on-dark .type-display,
+  .on-dark .type-h1,
+  .on-dark .type-h2,
+  .on-dark .type-h3 {
+    color: var(--bone);
+  }
+  .on-dark .type-lead,
+  .on-dark .type-small {
+    color: var(--paper);
+  }
+
+  /* ==================================================================
+     §3.5 Výzva k akcii
+     ================================================================== */
+
+  .cta-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding-inline: 28px;
+    border-radius: var(--radius-press);
+    background-color: var(--evergreen);
+    color: var(--bone);
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .cta-call:hover {
+    background-color: var(--evergreen-hi);
+  }
+  .on-dark .cta-call {
+    background-color: var(--bone);
+    color: var(--evergreen);
+  }
+
+  .cta-write {
+    display: inline-block;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--rule-current);
+    transition: text-decoration-color var(--dur-fast) var(--ease);
+  }
+  .cta-write:hover {
+    text-decoration-color: currentColor;
+  }
+  .on-dark .cta-write {
+    color: var(--bone);
+  }
+
+  /* ==================================================================
+     Kostra webu — hlavička, päta, lišta na volanie
+     ================================================================== */
+
+  /* Odkaz pre klávesnicu. Viditeľný až pri zameraní. */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background-color: var(--evergreen);
+    color: var(--bone);
+    padding: 12px 24px;
+    border-radius: var(--radius-press);
+  }
+  .skip-link:focus-visible {
+    left: 24px;
+    top: 24px;
+  }
+
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-block: 24px;
+  }
+  .site-header__meno {
+    font-size: 1.3125rem;
+    line-height: 1.3;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav a {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-fast) var(--ease);
+  }
+  .site-nav a:hover {
+    border-bottom-color: var(--rule);
+  }
+
+  /* Stredové, „parte“ sekcie: hero a kontakt. */
+  .hero,
+  .sekcia-stred {
+    text-align: center;
+  }
+  .hero__meno {
+    margin-inline: auto;
+  }
+  .hero__dostupnost {
+    margin-inline: auto;
+    margin-top: 24px;
+  }
+  .hero__akcie {
+    margin-top: 32px;
+  }
+
+  .pas-bone {
+    background-color: var(--bone);
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    background-color: var(--bone);
+  }
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+  @media (width >= 768px) {
+    .site-footer__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px;
+    }
+  }
+  .site-footer__nadpis {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .site-footer__zoznam {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .site-footer__zoznam a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .site-footer__zoznam a:hover {
+    border-bottom-color: currentColor;
+  }
+  .site-footer__dozor {
+    margin-top: 48px;
+    color: var(--stone);
+  }
+
+  /* §3.5 Pevná lišta. Je nad všetkým a na každej ceste. */
+  .call-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 50;
+    background-color: var(--evergreen);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .call-bar__link {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 12px 24px;
+    color: var(--bone);
+    text-decoration: none;
+  }
+  .call-bar__slovo {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .call-bar__cislo {
+    font-size: 1.3125rem;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  /* Obsah sa nesmie schovať pod lištu. */
+  body.ma-call-bar {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (width >= 1024px) {
+    .call-bar {
+      display: none;
+    }
+    body.ma-call-bar {
+      padding-bottom: 0;
+    }
+  }
+
+  /* ==================================================================
+     Obsahové vzory
+     ================================================================== */
+
+  /* Značka pre nepotvrdený údaj. Musí byť vidieť. */
+  .doplnit {
+    display: inline-block;
+    border: 1px solid var(--rule);
+    background-color: var(--bone);
+    color: var(--stone);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    padding: 4px 8px;
+  }
+  .on-dark .doplnit {
+    border-color: var(--rule-dark);
+    background-color: transparent;
+    color: var(--paper);
+  }
+
+  .cta-call__cislo {
+    font-weight: 400;
+  }
+
+  .hero__podnadpis {
+    margin-inline: auto;
+    margin-top: 24px;
+  }
+  .hero__dostupnost {
+    margin-inline: auto;
+    margin-top: 12px;
+    color: var(--ink-soft);
+  }
+  .hero__akcie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .hero .hero__akcie,
+  .sekcia-stred .hero__akcie {
+    justify-content: center;
+  }
+  .sekcia-stred__lead {
+    margin-inline: auto;
+    margin-top: 24px;
+  }
+
+  /* Číslovaný postup — jediné miesto, kde je číslovanie opodstatnené. */
+  .kroky,
+  .postup {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .krok {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding-block: 32px;
+    border-top: 1px solid var(--rule-current);
+  }
+  .krok:last-child {
+    border-bottom: 1px solid var(--rule-current);
+  }
+  .krok__cislo,
+  .postup__cislo {
+    font-size: 1.3125rem;
+    line-height: 1.3;
+    color: var(--stone);
+  }
+  .on-dark .krok__cislo,
+  .on-dark .postup__cislo {
+    color: var(--paper);
+  }
+  .krok__telo .type-body {
+    max-width: 60ch;
+  }
+
+  /* §5.4 Na desktope vodorovne, na mobile zvisle. */
+  .postup {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .postup__faza {
+    border-top: 1px solid var(--rule-current);
+    padding-top: 24px;
+  }
+  @media (width >= 1024px) {
+    .postup {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 48px;
+    }
+  }
+
+  /* §5.3 Asymetrické delenie 4/8 — nadpis v úzkom stĺpci. */
+  .rozdelenie {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  @media (width >= 1024px) {
+    .rozdelenie {
+      grid-template-columns: 4fr 8fr;
+      gap: 48px;
+    }
+  }
+
+  /* §5.3 Redakčný zoznam, nie mriežka kariet. */
+  .sluzby {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sluzba {
+    padding-block: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .sluzba:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* Editorial text na vnútorných stránkach. */
+  .proza > * + * {
+    margin-top: 24px;
+  }
+  .proza h2 {
+    margin-top: 64px;
+  }
+  .proza h3 {
+    margin-top: 48px;
+  }
+
+  /* ==================================================================
+     Formulár a údajové zoznamy
+     ================================================================== */
+
+  .formular {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 34rem;
+  }
+  .pole {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pole__label {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .pole__vstup {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-press);
+    background-color: var(--bone);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .pole__vstup--viacriadkovy {
+    min-height: auto;
+    resize: vertical;
+  }
+  .pole__vstup:hover {
+    border-color: var(--stone);
+  }
+  .pole__chyba {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink);
+    border-left: 1px solid var(--ink);
+    padding-left: 12px;
+  }
+  .pole--suhlas {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .pole__zaskrtavatko {
+    width: 24px;
+    height: 24px;
+    margin: 2px 0 0;
+    accent-color: var(--evergreen);
+  }
+  .pole__label--suhlas {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .pole--suhlas .pole__chyba {
+    grid-column: 1 / -1;
+  }
+  .formular__odoslat {
+    align-self: flex-start;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .formular__odoslat[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .formular__odkaz {
+    border: 1px solid var(--rule);
+    background-color: var(--bone);
+    padding: 16px;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .formular__odkaz--chyba {
+    border-color: var(--ink);
+  }
+
+  .udaje {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+  }
+  @media (width >= 768px) {
+    .udaje {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 48px;
+    }
+  }
+  .udaj {
+    padding-block: 24px;
+    border-top: 1px solid var(--rule);
+  }
+  .udaj__nazov {
+    color: var(--stone);
+  }
+  .udaj dd {
+    margin: 8px 0 0;
+  }
+  .hodiny {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .hodiny li {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 20rem;
+    padding-block: 4px;
+  }
+
+  .otazky {
+    margin: 0;
+  }
+  .otazka {
+    padding-block: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .otazka:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+  .otazka dd {
+    margin: 0;
+    max-width: 68ch;
+  }
+
+  .krok--siroky .krok__telo .type-body {
+    max-width: 68ch;
+  }
+  @media (width >= 1024px) {
+    .krok {
+      grid-template-columns: 64px 1fr;
+      gap: 32px;
+    }
+  }
+
+  /* Tvar primárnej akcie, kým chýba číslo. Nie je to odkaz. */
+  .cta-call--caka {
+    cursor: default;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .cta-call__caka {
+    /* Bez vlastnej farby: na tmavom páse sa tlačidlo prevracia
+       (kostené pozadie), takže napevno určená farba by prepadla kontrastom. */
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .hero__doplnit {
+    margin-top: 16px;
+  }
+}
