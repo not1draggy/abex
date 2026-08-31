@@ -1,0 +1,302 @@
+@import 'tailwindcss';
+
+/* ==================================================================
+   §3 DIZAJNOVÝ SYSTÉM — tokeny
+   Deväť farieb. Jedno písmo. Žiadne gradienty, žiadne tiene.
+   ================================================================== */
+
+@theme {
+  /* --- §3.1 Farby ------------------------------------------------ */
+  --color-ink: #191713;
+  --color-ink-soft: #3a362f;
+  --color-stone: #666158;
+  --color-paper: #e6e3dc;
+  --color-bone: #f1efe9;
+  --color-evergreen: #2c3b31;
+  --color-evergreen-hi: #3a4e40;
+  --color-rule: rgba(25, 23, 19, 0.14);
+  --color-rule-dark: rgba(230, 227, 220, 0.16);
+
+  /* Kanonické názvy podľa §3.1 zadania. */
+  --ink: var(--color-ink);
+  --ink-soft: var(--color-ink-soft);
+  --stone: var(--color-stone);
+  --paper: var(--color-paper);
+  --bone: var(--color-bone);
+  --evergreen: var(--color-evergreen);
+  --evergreen-hi: var(--color-evergreen-hi);
+  --rule: var(--color-rule);
+  --rule-dark: var(--color-rule-dark);
+
+  /* --- §3.2 Písmo ------------------------------------------------ */
+  --font-serif: var(--font-source-serif), 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+
+  /* --- §3.4 Tvar ------------------------------------------------- */
+  --radius-press: 4px;
+
+  /* --- §3.7 Pohyb (pripravené, nie implementované) ---------------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur: 280ms;
+  --dur-slow: 520ms;
+
+  /* --- §3.3 Miery ------------------------------------------------ */
+  --container-page: 1240px;
+  --container-text: 720px;
+}
+
+/* Vrstvy sú dôležité: Tailwind dáva utility do @layer utilities.
+   Vlastné triedy musia byť v @layer base/components, inak by ako
+   nevrstvené pravidlá prebíjali každú utilitu (napr. .rule nad my-12). */
+
+@layer base {
+  /* ==================================================================
+     Základ
+     ================================================================== */
+
+  :root {
+    --focus: var(--evergreen);
+    --rule-current: var(--rule);
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--evergreen);
+    color: var(--bone);
+  }
+
+  /* §8 Viditeľný focus na všetkom, čím sa dá ovládať. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  /* §3.7 Rešpektuj systémové nastavenie pohybu. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ==================================================================
+     §3.2 Typografická stupnica — presné hodnoty zadania.
+     px prepočítané na rem (16px základ) kvôli prístupnosti.
+     ================================================================== */
+
+  .type-display,
+  .type-h1,
+  .type-h2,
+  .type-h3 {
+    font-weight: 400;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .type-display {
+    font-size: 2.5rem; /* 40 */
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    font-variation-settings: 'opsz' 60;
+    max-width: 16ch;
+  }
+  .type-h1 {
+    font-size: 2.125rem; /* 34 */
+    line-height: 1.12;
+  }
+  .type-h2 {
+    font-size: 1.6875rem; /* 27 */
+    line-height: 1.18;
+  }
+  .type-h3 {
+    font-size: 1.3125rem; /* 21 */
+    line-height: 1.3;
+  }
+  .type-lead {
+    font-size: 1.1875rem; /* 19 */
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  .type-body {
+    font-size: 1.0625rem; /* 17 */
+    line-height: 1.65;
+    max-width: 68ch;
+    text-wrap: pretty;
+  }
+  .type-small {
+    font-size: 0.875rem; /* 14 */
+    line-height: 1.5;
+    color: var(--stone);
+  }
+  .type-micro {
+    font-size: 0.8125rem; /* 13 */
+    line-height: 1.4;
+  }
+
+  @media (width >= 1024px) {
+    .type-display {
+      font-size: 4.75rem; /* 76 */
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    .type-h1 {
+      font-size: 3.5rem; /* 56 */
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+    .type-h2 {
+      font-size: 2.5rem; /* 40 */
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    .type-h3 {
+      font-size: 1.625rem; /* 26 */
+      line-height: 1.25;
+    }
+    .type-lead {
+      font-size: 1.3125rem; /* 21 */
+    }
+    .type-body {
+      font-size: 1.125rem; /* 18 */
+    }
+    .type-small {
+      font-size: 0.9375rem; /* 15 */
+      line-height: 1.55;
+    }
+  }
+
+  /* ==================================================================
+     §3.3 Priestor a mriežka
+     ================================================================== */
+
+  .container-page {
+    width: 100%;
+    max-width: var(--container-page);
+    margin-inline: auto;
+    padding-inline: 1.5rem; /* 24 */
+  }
+  @media (width >= 1024px) {
+    .container-page {
+      padding-inline: 3rem; /* 48 */
+    }
+  }
+
+  /* Editorial stĺpec. Text nikdy nejde cez celú šírku. */
+  .column-text {
+    max-width: var(--container-text);
+  }
+
+  /* Hlavný rytmus sekcií: 88 / 160. Vedľajší: 64 / 112. */
+  .band {
+    padding-block: 5.5rem; /* 88 */
+  }
+  .band-minor {
+    padding-block: 4rem; /* 64 */
+  }
+  @media (width >= 1024px) {
+    .band {
+      padding-block: 10rem; /* 160 */
+    }
+    .band-minor {
+      padding-block: 7rem; /* 112 */
+    }
+  }
+
+  /* ==================================================================
+     §3.4 Tvar — jediná štruktúrna dekorácia je vlasová linka
+     ================================================================== */
+
+  .rule {
+    border: 0;
+    border-top: 1px solid var(--rule-current);
+    margin: 0;
+  }
+
+  /* Tmavý pás. Prevracia farby textu, liniek a focus prstenca. */
+  .on-dark {
+    background-color: var(--evergreen);
+    color: var(--bone);
+    --focus: var(--bone);
+    --rule-current: var(--rule-dark);
+  }
+  .on-dark .type-display,
+  .on-dark .type-h1,
+  .on-dark .type-h2,
+  .on-dark .type-h3 {
+    color: var(--bone);
+  }
+  .on-dark .type-lead,
+  .on-dark .type-small {
+    color: var(--paper);
+  }
+
+  /* ==================================================================
+     §3.5 Výzva k akcii
+     ================================================================== */
+
+  .cta-call {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding-inline: 28px;
+    border-radius: var(--radius-press);
+    background-color: var(--evergreen);
+    color: var(--bone);
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .cta-call:hover {
+    background-color: var(--evergreen-hi);
+  }
+  .on-dark .cta-call {
+    background-color: var(--bone);
+    color: var(--evergreen);
+  }
+
+  .cta-write {
+    display: inline-block;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--rule-current);
+    transition: text-decoration-color var(--dur-fast) var(--ease);
+  }
+  .cta-write:hover {
+    text-decoration-color: currentColor;
+  }
+  .on-dark .cta-write {
+    color: var(--bone);
+  }
+}
