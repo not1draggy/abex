@@ -106,3 +106,41 @@ ako ho predpisuje §9 — bez `executablePath` a bez sťahovania prehliadača.
 Celostránkový screenshot `/styleguide` má cez 7000px. Na posúdenie
 kompozície je nepoužiteľný, preto ho tento skript nakrája na čitateľné pásy
 do `.shots/review/`. Je to nástroj na hodnotenie, nie súčasť brány §9.
+
+---
+
+## 11. Nepotvrdené údaje sú vidieť, nie vyplnené
+
+Klient chcel web, ktorý sa dá ukázať. Vymyslené telefónne číslo, IČO alebo
+adresa reálnej firmy sú neprípustné (§12.1) — pri prezentácii by ich nikto
+neodlíšil od skutočných a mohli by sa dostať naživo.
+
+Riešenie: komponent `Doplnit` vykreslí na mieste údaja viditeľnú značku
+„Doplní klient: …“. Primárna akcia (`Zavolat`) ide ešte ďalej — vykreslí
+**tvar tlačidla** aj s farbou a rozmermi, len namiesto čísla nesie značku.
+Klient tak vidí návrh tak, ako bude vyzerať, a zároveň presne to, čo chýba.
+Značky sú zároveň zoznam údajov, ktoré treba na stretnutí vypýtať.
+
+Poistky proti nasadeniu naostro sú tri a všetky sa vypnú samy, len čo
+`content/abex.ts` obsahuje potrebné údaje:
+
+1. `lib/pripravenost.ts` → `noindex` v hlavičke a `Disallow: /` v robots.txt,
+2. formulár správu neprijme a odkáže na telefón,
+3. `pnpm readiness` skončí nenulovým kódom.
+
+## 12. Vercel Analytics len na Vercele
+
+`@vercel/analytics` načítava `/_vercel/insights/script.js`, ktorý existuje
+až po nasadení. Lokálne robil 404 v konzole a zhadzoval bránu §9. Skript sa
+preto vykresľuje len keď je nastavená premenná `VERCEL`.
+
+## 13. Stav formulára nesmie žiť v súbore so `'use server'`
+
+Súbor s `'use server'` smie exportovať výhradne asynchrónne funkcie.
+Vyvezená konštanta `prazdnyStav` dorazila na klienta ako `undefined` a
+stránka `/kontakt` padala pri prerenderovaní. Tvar stavu je preto v
+`lib/formular.ts`.
+
+Formulár po neúspešnom odoslaní vracia späť aj to, čo používateľ napísal.
+Text píše človek, ktorému práve niekto zomrel — nesmie ho písať dvakrát.
+Overené s vypnutým aj zapnutým JavaScriptom.

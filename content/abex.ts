@@ -160,10 +160,11 @@ export const abex: AbexContent = Object.freeze({
   }),
   kontakt: Object.freeze({
     telefonHlavny: pending('Hlavný telefón'),
-    nonstopLinka: pending('Non-stop linka (číslo, alebo potvrdenie, že neexistuje)'),
+    // Klient potvrdil, že non-stop linka existuje. Chýba samotné číslo.
+    nonstopLinka: pending('Non-stop linka — ČÍSLO (existencia linky potvrdená klientom)'),
     email: pending('E-mail'),
     otvaracieHodiny: pending('Otváracie hodiny kancelárie (po dňoch)'),
-    nonstopPrevozZosnulych: pending('Non-stop prevoz zosnulých (áno/nie)'),
+    nonstopPrevozZosnulych: confirmed(true),
   }),
   online: Object.freeze({
     googleBusinessProfile: pending('Google Business Profile (URL, alebo že neexistuje)'),
